@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>備前 匠光 | Takumi Bizen — JAIST</title>
+  <meta name="description" content="備前匠光の研究紹介．磁性層間化合物の構造と電子輸送をテーマに，研究業績，経歴，自作の解析ツールを掲載しています．">
+  <meta name="theme-color" content="#0a1220">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1220'/%3E%3Cpath fill='none' stroke='%2394ebde' stroke-width='2' d='M3 11L16 4l13 7-13 7zM3 16l13 7 13-7M3 21l13 7 13-7'/%3E%3C/svg%3E">
+  <!--
+    編集ガイド
+    本文の「編集 1」〜「編集 5」を検索すると，各項目に移動できます．
+    ノートと職歴は，PCで開いたページ下部の「ノート・職歴を編集」で更新できます．
+    日本語は lang="ja"，英語は lang="en" に記載します．共通の内容には指定は不要です．
+    このファイルを UTF-8 で保存し，ブラウザで再読み込みすると変更を確認できます．
+  -->
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    /* 配色とフォント */
+    :root {
+      --night: #091321;
+      --ice: #97ebda;
+      --ink: #111f31;
+      --gray: #506077;
+      --rule: #d9e1e9;
+      --green: #106a63;
+      --paper: #f3f7f9;
+      --sans: "Inter","Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Yu Gothic Medium","Noto Sans CJK JP",Meiryo,sans-serif;
+      --mono: "SFMono-Regular",Consolas,"Liberation Mono",monospace;
+      --serif: Georgia,"Times New Roman","Noto Serif CJK JP",serif;
+    }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth; scroll-padding-top:1rem}
+    body,h1,h2,h3,p,figure {margin:0}
+    body {font:1rem/1.75 var(--sans); color:var(--ink); background:white; -webkit-font-smoothing:antialiased}
+    html[lang=ja] :is(span,p,div)[lang=en]:not(.type),html[lang=en] :is(span,p,div)[lang=ja], [hidden] {display:none!important}
+    :lang(ja) {line-break:strict}
+    body a {color:inherit; text-decoration:none}
+    button {font:inherit; color:inherit; cursor:pointer; padding:0; border:0; background:none}
+    a,button,summary {touch-action:manipulation}
+    button,a {transition:color .15s,background-color .15s,border-color .15s}
+    :focus-visible {outline:3px solid #0e9188; outline-offset:5px}
+    .night :focus-visible {outline-color:var(--ice)}
+    ::selection {color:#0d2633; background:#a2f4df}
+    .wrap {width:min(86%,1216px); margin:auto}
+    .icon {width:1.25rem; height:1.25rem; flex:none; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle}
+    .skip {position:fixed; z-index:20; left:1rem; top:-10rem; padding:.5rem 1rem; background:white; color:var(--ink)}
+    .skip:focus {top:1rem}
+    .js-only {display:none!important}
+    html.js .js-only {display:flex!important}
+    .night {color:#f6faff; background:var(--night)}
+    .mast {background:var(--night)}
+    /* ナビゲーション */
+    header {border-bottom:1px solid #c3e5ff24}
+    .topbar,nav,.brand,.actions,.lang-switch,.github,.cta,.filter,.heading,.source,.year,.foot,.hero-links,.tool-name {display:flex; align-items:center}
+    .topbar {min-height:82px; gap:clamp(1.65rem,4vw,4.7rem)}
+    .brand {font-size:1.13rem; line-height:1.2; gap:.73rem; letter-spacing:-.025em; font-weight:600; white-space:nowrap; margin-right:auto}
+    .brand svg {width:2rem; height:2rem; color:var(--ice)}
+    nav {gap:clamp(1.5rem,2.8vw,2.8rem)}
+    nav a,.actions {font-size:.92rem; font-weight:500; color:#d8e2ee}
+    nav a {white-space:nowrap; padding:.6rem 0}
+    nav a:hover,.github:hover,.brand:hover,.foot a:hover {color:var(--ice)}
+    .actions {gap:1.5rem}
+    .lang-switch {font:.9rem/1.3 var(--mono); gap:.4rem}
+    .lang-switch span {color:#68829a}
+    .lang-switch button {color:#b5c4d6; min-height:42px; min-width:1.7rem}
+    .lang-switch button[aria-pressed=true] {color:var(--ice); font-weight:bold}
+    .github {gap:.55rem; padding-left:1.5rem; border-left:1px solid #ffffff40; line-height:1.5}
+    .github .icon {width:1.36rem; height:1.36rem}
+    /* プロフィール */
+    .hero {padding-block:clamp(3rem,5.5vw,5.4rem)}
+    .bio {display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(2.2rem,6vw,5rem); align-items:center}
+    .identity,.research-intro {min-width:0}
+    .research-intro {padding-top:.2rem}
+    .research-intro .kicker {color:var(--ice)}
+    .eyebrow,.kicker {font:500 .82rem/1.55 var(--mono); letter-spacing:.11em; text-transform:uppercase}
+    .eyebrow {display:flex; align-items:center; gap:1rem; color:var(--ice)}
+    .eyebrow:before {content:""; width:2rem; height:1px; background:var(--ice)}
+    h1 {margin:1.45rem 0 .8rem; font:400 clamp(3.2rem,5.7vw,5.3rem)/1.06 var(--serif); letter-spacing:-.054em; white-space:nowrap}
+    .kanji {font-size:clamp(1.13rem,1.5vw,1.38rem); font-weight:500; letter-spacing:.13em; margin-bottom:.32rem}
+    .affiliation {color:#bdcee1; font-size:.98rem; line-height:1.85; letter-spacing:.012em}
+    .affiliation span {display:inline-block}
+    .affiliation b {display:inline-block; height:.9em; width:1px; margin:0 .8rem; vertical-align:middle; background:#96abc25e}
+    .intro {max-width:27em; margin:1rem 0 1.7rem; font-size:1.055rem; line-height:2; letter-spacing:.023em; color:#e2eaf3; text-wrap:pretty}
+    .intro:lang(en) {line-height:1.8; letter-spacing:0}
+    .hero-links {gap:.9rem}
+    .cta {justify-content:center; gap:.68rem; height:3.12rem; min-width:9rem; font-size:.97rem; font-weight:600; border:1px solid #748ba2; padding:0 1.38rem; border-radius:.52rem; white-space:nowrap}
+    .cta.primary {background:var(--ice); border-color:var(--ice); color:#0d2630}
+    .cta.primary:hover {background:#b4f6eb}
+    .cta.secondary:hover {border-color:var(--ice); background:#abe6ff0c; color:var(--ice)}
+    /* 研究業績 */
+    .section {padding:clamp(3.6rem,5.25vw,5rem) 0 clamp(4rem,6.4vw,6rem)}
+    .heading {justify-content:space-between; flex-wrap:wrap; gap:1.35rem; margin-bottom:2rem}
+    .section-title {display:block; min-width:0}
+    .section-subtitle {margin-top:.45rem; font-size:.94rem; line-height:1.5; color:var(--gray); letter-spacing:.06em}
+    h2 {font-size:clamp(1.8rem,2.65vw,2.45rem); font-weight:650; line-height:1.35; letter-spacing:.01em}
+    h2:lang(en) {letter-spacing:-.035em}
+    .kicker {color:var(--green); font-size:.8rem; letter-spacing:.105em}
+    .filter {gap:.3rem; flex-wrap:wrap}
+    .filter button {border:1px solid transparent; padding:.39rem 1rem; font-size:.93rem; color:var(--gray); font-weight:500; border-radius:2rem}
+    .filter button:hover {background:var(--paper)}
+    .filter button[aria-pressed=true] {background:#102337; color:white}
+    .work {display:grid; grid-template-columns:16% minmax(0,1fr); align-items:start; gap:1.2rem; border-top:1px solid var(--rule); padding:1.85rem 0}
+    .year {align-items:flex-start; flex-direction:column; gap:.55rem; font:500 .96rem/1.6 var(--mono); color:var(--gray)}
+    .type-tags {display:flex; flex-wrap:wrap; gap:.35rem}
+    .type {display:inline-flex; align-items:center; font:.875rem/1.5 var(--sans); color:#106860; background:#e1f5ee; padding:.22rem .64rem; border-radius:.3rem}
+    [data-type=talk] .type {background:#e8effa; color:#315d96}
+    [data-type=thesis] .type {background:#efebfb; color:#624d91}
+    .work h3 {font-size:clamp(1.08rem,1.51vw,1.34rem); letter-spacing:-.012em; line-height:1.52; font-weight:600; text-wrap:pretty; max-width:44em}
+    .work h3:lang(en) {line-height:1.36}
+    .work .title-ja {margin-top:.55rem; color:var(--gray); font-size:.9rem; line-height:1.8; font-weight:400; max-width:60em}
+    .translation-label {font-size:.8rem; margin-right:.6rem; color:var(--green); white-space:nowrap}
+    .work h3 a:hover,.textlink:hover,.tool-name:hover {color:var(--green); text-decoration:underline; text-underline-offset:.22em}
+    .authors,.venue {font-size:.96rem; color:var(--gray); line-height:1.65; margin-top:.45rem}
+    .authors strong {color:var(--ink); font-weight:600}
+    .venue {margin-top:.15rem}
+    .source {align-self:center; justify-content:center; gap:.45rem; border:1px solid #c8d4dd; padding:.45rem .9rem; font-size:.88rem; color:#214456; border-radius:.42rem; white-space:nowrap; line-height:1.6}
+    .source .icon {width:1.04rem; height:1.04rem}
+    .source:hover {background:#ecf8f6; border-color:#47968c}
+    .work:last-child {padding-bottom:0}
+    /* 研究ノート，ツール */
+    details {border-top:1px solid #cddbe3}
+    details:last-child {border-bottom:1px solid #cddbe3}
+    summary {display:flex; align-items:center; gap:1.15rem; cursor:pointer; padding:1.65rem 0; font-size:clamp(1.04rem,1.45vw,1.24rem); line-height:1.6; font-weight:600; list-style:none; text-wrap:pretty}
+    summary::-webkit-details-marker {display:none}
+    summary:hover,.tool-name:hover {color:var(--green)}
+    .topic {width:16%; flex-shrink:0; font:500 .88rem/1.5 var(--mono); color:var(--green); letter-spacing:.04em}
+    .plus {flex:none; position:relative; width:1.1rem; height:1.1rem; margin-left:auto; margin-right:.7rem}
+    .plus:before,.plus:after {content:""; position:absolute; background:currentColor; top:50%; height:1.5px; width:100%}
+    .plus:after {transform:rotate(90deg)}
+    details[open] .plus:after {display:none}
+    .note {max-width:48rem; margin:0 2rem 2.4rem calc(16% + 1.15rem); line-height:1.95; color:#35485c}
+    .note p+p {margin-top:.8rem}
+    .formula {display:block; font:italic 1.4rem/1.55 var(--serif); color:var(--ink); margin:1rem auto}
+    .formula sub {font:normal .7em var(--serif)}
+    .textlink {font-size:.93rem; color:var(--green); text-decoration:underline; text-underline-offset:.23em}
+    .note .textlink {display:inline-block; margin-top:.9rem; margin-right:1.1rem}
+    .tool-list {display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,6vw,6rem)}
+    .tool {border-top:1px solid var(--rule); padding-top:2rem}
+    .tool-name {gap:.9rem; font-size:1.37rem; line-height:1.35; font-weight:600; letter-spacing:-.02em}
+    .tool-name .icon {color:var(--green); width:1.8rem; height:1.8rem}
+    .tool p {color:var(--gray); line-height:1.9; margin:1rem 0; max-width:34em}
+    .tool .source {display:inline-flex; margin-top:.5rem}
+    .foot {padding:2.1rem 0; gap:1.5rem; color:#c6d3e2; font-size:.9rem}
+    .foot a:first-of-type {margin-left:auto}
+    @media (min-width:1550px) {.hero {padding-block:6rem}}
+    @media (max-width:1130px) {
+      .wrap {width:90%}
+      .affiliation b {margin-inline:.55rem}
+      .affiliation {font-size:.93rem}
+      .intro {max-width:95%; font-size:1rem}
+      .cta {min-width:8rem; padding-inline:1rem}
+      .work {grid-template-columns:17% minmax(0,1fr)}
+      nav {gap:1.4rem}
+      .actions {gap:1rem}
+      .github {padding-left:1rem}
+    }
+    @media (max-width:940px) {
+      .github span {display:none}
+      .topbar {gap:1.45rem; min-height:74px}
+      nav {gap:1.25rem}
+      .affiliation b {display:none}
+      .affiliation span {display:block}
+      .intro {margin:1.3rem 0 1.6rem}
+      h1 {margin:1.1rem 0 .55rem}
+      .hero-links {gap:.65rem}
+      .cta {min-width:auto; padding:0 .85rem; font-size:.9rem; gap:.5rem}
+      .work {grid-template-columns:8rem 1fr}
+      .work .source {grid-column:2; justify-self:start}
+      .filter button {padding:.35rem .75rem}
+    }
+    @media (max-width:800px) {
+      .wrap {width:min(89%,650px)}
+      .topbar {flex-wrap:wrap; gap:0; padding-top:1rem}
+      .brand {font-size:1.04rem; gap:.5rem}
+      .brand svg {width:1.75rem}
+      nav {order:3; width:100%; justify-content:space-between; gap:.3rem; margin:.55rem 0 .3rem}
+      nav a {font-size:.89rem; padding:.65rem 0}
+      .hero {padding:2.5rem 0 3rem}
+      .bio {grid-template-columns:1fr; gap:2rem}
+      .research-intro {padding-top:1.5rem; border-top:1px solid #a4c2d735}
+      h1 {font-size:clamp(3rem,12.7vw,5.35rem)}
+      .intro {max-width:31em}
+      .eyebrow {font-size:.78rem}
+      .affiliation b {display:inline-block}
+      .affiliation span {display:inline-block}
+      .cta {min-width:8.6rem; height:2.86rem}
+      .section-title {gap:1rem}
+      .section {padding-block:3.4rem}
+      .heading {margin-bottom:1.55rem; gap:1.15rem}
+      .work {display:block; padding:1.5rem 0}
+      .year {flex-direction:row; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; margin-bottom:.75rem; font-size:.9rem}
+      .work .source {display:inline-flex; margin-top:1.1rem}
+      .tool-list {grid-template-columns:1fr; gap:2.6rem}
+      summary {display:grid; grid-template-columns:1fr 1.4rem; gap:.5rem .9rem; padding:1.2rem 0}
+      .topic {grid-area:1/1; width:auto; font-size:.83rem}
+      .plus {grid-area:1/2/3; margin:0}
+      .note {margin:0 0 1.8rem}
+      .foot {gap:1rem; font-size:.85rem}
+    }
+    @media (max-width:480px) {
+      .hero {padding-top:2.4rem}
+      .eyebrow {font-size:.76rem; letter-spacing:.08em; gap:.75rem}
+      .eyebrow:before {width:1.55rem}
+      .affiliation {font-size:.9rem}
+      .affiliation b {margin:0 .4rem}
+      .intro {line-height:1.88; letter-spacing:.005em}
+      .filter {gap:.12rem}
+      .filter button {font-size:.87rem; padding:.44rem .72rem}
+      .cta {flex:1; padding:0 .5rem; min-width:0}
+      .actions {gap:.75rem}
+      .github {padding-left:.8rem}
+      .section-title {gap:.8rem}
+      .kicker {font-size:.75rem}
+      nav a {font-size:.85rem}
+      .foot {flex-wrap:wrap; font-size:.82rem}
+    }
+    @media (max-width:385px) {
+      .filter button {padding-inline:.5rem}
+      .hero-links {gap:.5rem}
+      .cta {font-size:.86rem}
+      .cta .icon {display:none}
+      .affiliation span {display:block}
+      .affiliation b {display:none}
+      .foot {gap:.6rem}
+      .kanji {font-size:1.09rem}
+    }
+    @media(prefers-reduced-motion: reduce) {html {scroll-behavior:auto} * {transition:none!important}}
+    /* ORCID，略歴，単独掲載のツール */
+    .orcid {display:inline-flex; align-items:center; gap:.55rem; margin-top:1.3rem; font-size:.9rem; color:#b4cde1}
+    .orcid:hover {color:var(--ice)}
+    .orcid b {font-weight:550; color:var(--ice)}
+    .orcid span {font: .9rem/1.5 var(--mono); white-space:nowrap}
+    .orcid svg {height:1rem; width:1rem}
+    .credits {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.9rem; margin-top:2.2rem; padding-top:1.25rem; border-top:1px solid var(--rule); color:var(--gray); font-size:.94rem}
+    .credits a {color:var(--green); text-decoration:underline; text-underline-offset:.23em}
+    #cv {background:var(--paper)}
+    .cv-grid {display:grid; grid-template-columns:1fr 1fr; gap:2.5rem 4.5rem}
+    .cv-group:only-child,.cv-group:first-child:has(+[hidden]) {grid-column:1/-1}
+    .cv-group h3 {font-size:1.2rem; font-weight:600; border-bottom:1px solid #cddbe3; padding:0 0 .8rem}
+    .milestone {margin-top:1.45rem; line-height:1.7; overflow-wrap:anywhere}
+    .period {display:block; color:var(--green); font:500 .91rem/1.5 var(--mono); margin-bottom:.38rem}
+    .milestone strong {display:block; font-size:1.04rem; font-weight:600}
+    .milestone p {color:var(--gray)}
+    #print-cv {background:#fff; padding:.62rem 1.1rem; font-size:.93rem}
+    #print-cv:hover {background:#eaf7f2}
+    .tool:only-child {grid-column:1/-1; display:grid; grid-template-columns:1fr auto; column-gap:2rem; align-items:center}
+    .tool:only-child p {grid-column:1; max-width:49em; margin-bottom:0}
+    .tool:only-child .source {grid-column:2; grid-row:1/3; margin:0}
+    #notes {background:white; padding-bottom:0}
+    .note {white-space:pre-wrap; overflow-wrap:anywhere}
+    .note p {margin:0}
+    .topic time {display:block; font-weight:400; font-size:.82rem; margin-top:.23rem; color:var(--gray)}
+    .topic,summary span {overflow-wrap:anywhere}
+    .foot {flex-wrap:wrap}
+    .edit-page {color:var(--ice); font-size:.94rem; border:1px solid #78aeab; padding:.35rem .8rem; border-radius:.45rem}
+    .edit-page:hover {background:#17384a}
+    #editor {color:var(--ink); border:none; border-radius:1rem; padding:0; width:min(92%,43rem); max-height:91dvh; box-shadow:0 20px 70px #020c213f}
+    #editor::backdrop {background:#05101dc4}
+    #editor form {padding:clamp(1.2rem,4vw,2rem); display:grid; gap:1rem}
+    #editor h2 {font-size:1.42rem}
+    .edit-head,.edit-ops {display:flex; align-items:center; gap:1rem; justify-content:space-between; flex-wrap:wrap}
+    #editor label {display:grid; gap:.3rem; font-weight:600; font-size:.94rem; min-width:0}
+    #editor :is(input,textarea,select) {font:400 1rem/1.5 var(--sans); width:100%; min-width:0; padding:.56rem .75rem; border-radius:.43rem; border:1px solid #9eb1bf; background:white; color:var(--ink)}
+    #editor select {appearance:none; padding-right:2.15rem; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath stroke='%23243649' fill='none' stroke-width='1.7' d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat center right .75rem / 1rem}
+    #editor textarea {resize:vertical}
+    #editor .pair {display:grid; grid-template-columns:1fr 1fr; gap:1rem}
+    .edit-fields {display:grid; gap:1rem; min-width:0; padding:0; margin:0; border:none}
+    #editor p {color:#506178; font-size:.94rem; line-height:1.7}
+    #editor .save {margin-left:auto; line-height:1.5; background:#0d635e; padding:.75rem 1.2rem; border-radius:.48rem; color:white; font-size:.96rem; font-weight:600}
+    #editor .remove {color:#ab203f}
+    #editor .dismiss {font-size:1.5rem; line-height:1; padding:.45rem}
+    #editor .edit-hint {margin-top:0; border-radius:.5rem; padding:.8rem 1rem; background:var(--paper)}
+    @media(max-width:1020px) {
+      .cv-grid {column-gap:2rem}
+      nav {gap:1rem}
+      .topbar {column-gap:1.35rem}
+    }
+    @media(max-width:800px) {
+      .cv-grid {grid-template-columns:1fr}
+      .tool:only-child {display:block}
+      .tool:only-child .source {margin-top:1.4rem}
+      .orcid {margin-top:1.1rem}
+      .foot .edit-page {order:4; margin-right:auto}
+      nav {gap:.5rem}
+      .topic time {display:inline-block; margin:0 0 0 .7rem}
+      .mast:has(#nav-notes:not([hidden])) nav a {font-size:clamp(.75rem,3.3vw,.89rem)}
+    }
+    @media(max-width:480px) {
+      #editor .pair {grid-template-columns:1fr}
+      .mast:has(#nav-notes:not([hidden])) nav {gap:.25rem}
+      .mast:has(#nav-notes:not([hidden])) .long-nav {display:none}
+      .edit-ops {gap:.55rem}
+    }
+    /* 紙面では掲載対象の Selected works をすべて出力します．画面での絞り込みは印刷には影響しません． */
+    @page {size:A4 portrait; margin:15mm 16mm}
+    @media print {
+      html {font-size:10pt}
+      body {color:#152438; line-height:1.35}
+      .mast,.night,#cv {background:white!important; color:var(--ink); overflow:visible}
+      .mast:before,header,.skip,.eyebrow,.hero-links,.kicker,.credits,.work .source,footer,#notes,#tools,#editor,html.js .js-only,.orcid svg {display:none!important}
+      .wrap {width:100%; max-width:none}
+      .hero {display:block; padding:0 0 3mm; border-bottom:1.5pt solid var(--ink)}
+      .bio {display:block}
+      .research-intro {padding:0; border:0}
+      h1 {font-size:25pt; margin:0 4mm 0 0; display:inline-block}
+      .kanji {display:inline-block; margin:0; font-size:13pt}
+      .affiliation,.intro,.intro:lang(en),.orcid,.orcid b,.orcid span {line-height:1.45; margin:.8mm 0 0; color:var(--ink); font-size:9.5pt; max-width:none}
+      .affiliation span {display:inline-block}
+      .affiliation b {display:inline-block}
+      main {display:flex; flex-direction:column}
+      #cv {order:-1}
+      .section {padding:4mm 0 0}
+      .heading {margin:0 0 1.8mm; break-after:avoid}
+      h2 {font-size:14pt; line-height:1.2}
+      .section-subtitle {font-size:9pt; margin-top:.6mm}
+      .cv-grid {display:block}
+      .cv-group + .cv-group {margin-top:2mm}
+      .cv-group h3 {display:none}
+      .milestone {font-size:9.5pt; line-height:1.38; display:grid; grid-template-columns:35mm 1fr; gap:0 1.5mm; margin:.7mm 0; break-inside:avoid}
+      .milestone strong {font-size:9.5pt; display:inline; margin-right:1.8mm}
+      .milestone .period {font-size:9pt; color:#183b4a; line-height:1.42; margin:0}
+      .milestone p {display:inline; font-size:9.3pt}
+      .milestone p+strong {margin-left:1.2mm}
+      #work-list .work,#work-list .work[hidden] {display:grid!important; grid-template-columns:26mm 1fr; gap:2mm; padding:2.35mm 0; break-inside:avoid}
+      .year {display:block; font-size:9pt; line-height:1.35}
+      .type-tags {display:flex; gap:.8mm; flex-wrap:wrap; margin-top:.6mm}
+      .type {display:inline-flex; background:none!important; border:1px solid #c1d4cf; color:#165657!important; margin:0; padding:.1mm 1mm; font-size:8pt}
+      .work h3,.work h3:lang(en) {font-size:10pt; line-height:1.27; max-width:none; font-weight:600; text-wrap:wrap}
+      .work .title-ja {font-size:8.5pt; line-height:1.4; margin-top:.7mm}
+      .translation-label {font-size:7.5pt}
+      .authors,.venue {font-size:9pt; margin:.45mm 0 0; line-height:1.28; color:#26394a}
+      [data-doi]:after {content:"   doi:" attr(data-doi)}
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- 共通アイコン -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="layers" viewBox="0 0 36 36">
+      <g stroke="currentColor" fill="none" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M2 11 18 3l16 8-16 8zM2 18l16 8 16-8M2 25l16 8 16-8"/>
+        <path opacity=".7" d="m10 7 16 8m0-8-16 8"/>
+      </g>
+    </symbol>
+    <symbol id="github" viewBox="0 0 16 16">
+      <path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.64 7.64 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.21c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2v15"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6M9 15l1-4 9-9 3 3-9 9-4 1zM17 4l3 3"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3A5 5 0 0 0 13.46 3.5l-1.7 1.7M14 11a5 5 0 0 0-7.54-.54l-3 3A5 5 0 0 0 10.54 20.5l1.7-1.7"/></symbol>
+    <symbol id="plot" viewBox="0 0 24 24"><path d="M3 3v18h18M6 17c7 0 8-9 15-13M6 14c6 0 9-9 15-5"/></symbol>
+    <symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1"/></symbol>
+  </svg>
+
+  <a class="skip" href="#profile"><span lang="ja">本文へ</span><span lang="en">Skip to content</span></a>
+  <div class="night mast">
+    <header>
+      <div class="wrap topbar">
+        <a href="#top" class="brand"><svg aria-hidden="true"><use href="#layers"/></svg>takbiz-magn</a>
+        <nav aria-label="メインメニュー" data-en-label="Main navigation">
+          <a href="#profile"><span lang="ja">プロフ<span class="long-nav">ィール</span></span><span lang="en">Profile</span></a>
+          <a href="#works"><span lang="ja">研究業績</span><span lang="en">Works</span></a>
+          <a href="#cv"><span lang="ja">経歴</span><span lang="en">CV</span></a>
+          <a href="#notes" id="nav-notes" hidden><span lang="ja">研究ノート</span><span lang="en">Notes</span></a>
+          <a href="#tools"><span lang="ja">ツール</span><span lang="en">Tools</span></a>
+        </nav>
+        <div class="actions">
+          <div class="lang-switch js-only" role="group" aria-label="言語" data-en-label="Language">
+            <button lang="ja" data-lang="ja" aria-pressed="true" aria-label="日本語">JA</button>
+            <span aria-hidden="true">/</span>
+            <button lang="en" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+          </div>
+          <a class="github" href="https://github.com/takbiz-magn" aria-label="GitHub">
+            <svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 編集 1 ／ プロフィール．氏名の変更時は title，description，フッターも確認してください． -->
+    <section class="wrap hero" id="profile" aria-labelledby="name">
+      <div class="bio">
+        <div class="identity">
+        <p class="eyebrow">Condensed Matter Physics</p>
+        <h1 id="name">Takumi Bizen</h1>
+        <p class="kanji">備前 匠光</p>
+        <p class="affiliation" lang="ja"><span>北陸先端科学技術大学院大学</span><b></b><span>博士後期課程</span></p>
+        <p class="affiliation" lang="en">Doctoral student, Japan Advanced Institute of Science and Technology</p>
+        <a class="orcid" href="https://orcid.org/0009-0008-0567-6778"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><b>ORCID</b><span>0009-0008-0567-6778</span></a>
+        </div>
+        <div class="research-intro">
+          <p class="kicker"><span lang="ja">研究概要</span><span lang="en">Research</span></p>
+        <p class="intro" lang="ja">層状物質 TiS₂ の層間に磁性原子を挿入し，原子の並び方が磁性や電子の流れにどう影響するかを研究しています．</p>
+        <p class="intro" lang="en">I study how the arrangement of magnetic atoms between layers of TiS₂ affects magnetism and electronic transport.</p>
+        <div class="hero-links">
+          <a class="cta primary" href="#works"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span lang="ja">研究業績</span><span lang="en">Selected works</span></a>
+          <a class="cta secondary" href="#cv"><svg class="icon" aria-hidden="true"><use href="#note"/></svg><span lang="ja">経歴・CV</span><span lang="en">View CV</span></a>
+        </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <!-- 編集 2 ／ Selected works．参照先は ORCID のみ（2026年12月21日確認，手動更新）．
+         ORCID 登録済みの学術論文と国際会議発表を掲載します．国内会議は含めません．
+         日本で開催された国際会議は掲載対象です．data-orcid は ORCID の put-code です．
+         英語原題は h3，日本語の説明用和訳は p.title-ja に記載します．
+         区分の日本語と英語は別々の .type 要素にします． -->
+    <section class="section wrap" id="works" aria-labelledby="works-heading">
+      <div class="heading">
+        <div class="section-title">
+          <h2 id="works-heading" lang="en">Selected works</h2>
+          <p class="section-subtitle" lang="ja">研究業績</p>
+        </div>
+        <div class="filter js-only" role="group" aria-label="業績の絞り込み" data-en-label="Filter by type">
+          <button data-filter="all" aria-pressed="true"><span lang="ja">すべて</span><span lang="en">All</span></button>
+          <button data-filter="paper" aria-pressed="false"><span lang="ja">学術論文</span><span lang="en">Articles</span></button>
+          <button data-filter="talk" aria-pressed="false"><span lang="ja">国際会議</span><span lang="en">International conferences</span></button>
+        </div>
+      </div>
+      <div id="work-list">
+        <article class="work" data-type="paper" data-orcid="231893538">
+          <div class="year"><time datetime="2026-12">2026.12</time><div class="type-tags"><span class="type" lang="ja">学術論文</span><span class="type" lang="en">Article</span></div></div>
+          <div>
+            <h3 lang="en">Anomalous Hall Effect for Spin-Fluctuation-Mediated Transport in Magnetic Intercalation Compounds</h3>
+            <p class="title-ja" lang="ja"><span class="translation-label">和訳</span>磁性層間化合物のスピン揺らぎを介した輸送における異常ホール効果</p>
+            <p class="authors"><strong>Takumi Bizen</strong>, Mikio Koyano</p>
+            <p class="venue" data-doi="10.1016/j.jmmm.2026.174727"><i>Journal of Magnetism and Magnetic Materials</i> (2026)</p>
+          </div>
+        </article>
+        <article class="work" data-type="talk" data-scope="international" data-orcid="214945978">
+          <div class="year"><time datetime="2026-11">2026.11</time><div class="type-tags"><span class="type" lang="ja">ポスター</span><span class="type" lang="en">Poster</span></div></div>
+          <div>
+            <h3 lang="en">Effect of the In-Plane Configuration of Intercalated Fe Atoms in the van der Waals Gap on Electronic Transport in Fe₀.₃₃TiS₂</h3>
+            <p class="title-ja" lang="ja"><span class="translation-label">和訳</span>Fe₀.₃₃TiS₂のファンデルワールス間隙に挿入されたFe原子の面内配置が電子輸送に及ぼす影響</p>
+            <p class="authors"><strong>Takumi Bizen</strong>, Yoshifumi Oshima, Mikio Koyano</p>
+            <p class="venue">The 17th International Conference on Recent Progress in Graphene and 2D Materials Research (RPGR 2026)</p>
+          </div>
+        </article>
+        <article class="work" data-type="talk" data-scope="international" data-orcid="228845921">
+          <div class="year"><time datetime="2026-09">2026.09</time><div class="type-tags"><span class="type" lang="ja">共著ポスター</span><span class="type" lang="en">Co-author poster</span></div></div>
+          <div>
+            <h3 lang="en">Electronic Structure of FeₓTiS₂ (0 ≦ x ≦ 0.33) Studied by Angle-Resolved Photoemission Spectroscopy and X-Ray Absorption Spectroscopy</h3>
+            <p class="title-ja" lang="ja"><span class="translation-label">和訳</span>角度分解光電子分光およびX線吸収分光によるFeₓTiS₂（0 ≦ x ≦ 0.33）の電子状態研究</p>
+            <p class="authors">Hitoshi Sato, Yusuke Nakashima, Kotaro Kimura, Yukimi Tanimoto, Yuga Murakami, Masashi Arita, Shin-ichiro Ideta, Kenya Shimada, Masahiro Sawada, <strong>Takumi Bizen</strong>, Masanobu Miyata, Mikio Koyano</p>
+            <p class="venue">International Conference on Strongly Correlated Electron Systems 2026 (SCES 2026)</p>
+          </div>
+        </article>
+        <article class="work" data-type="talk" data-scope="international" data-orcid="196741885">
+          <div class="year"><time datetime="2025-11">2025.11</time><div class="type-tags"><span class="type" lang="ja">ポスター</span><span class="type" lang="en">Poster</span></div></div>
+          <div>
+            <h3 lang="en">Spin-Flip Transition Phenomena of Guests in the van der Waals Gaps of Magnetic Intercalation Compounds</h3>
+            <p class="title-ja" lang="ja"><span class="translation-label">和訳</span>磁性層間化合物のファンデルワールス間隙におけるゲスト原子のスピンフリップ転移現象</p>
+            <p class="venue">JAIST International Symposium on Quantum Research (2025)</p>
+          </div>
+        </article>
+        <article class="work" data-type="talk" data-scope="international" data-orcid="188936740">
+          <div class="year"><time datetime="2025-11">2025.11</time><div class="type-tags"><span class="type" lang="ja">ポスター</span><span class="type" lang="en">Poster</span></div></div>
+          <div>
+            <h3 lang="en">Exchange Interaction in Fe-Co Cointercalation TMDC Compounds: Simple Graph Cluster Model Approach</h3>
+            <p class="title-ja" lang="ja"><span class="translation-label">和訳</span>Fe–Co共挿入TMDC化合物の交換相互作用：単純なグラフクラスター模型によるアプローチ</p>
+            <p class="venue">The 16th International Conference on Recent Progress in Graphene and 2D Materials Research (RPGR 2025)</p>
+          </div>
+        </article>
+      </div>
+      <div class="credits">
+        <span lang="ja">業績の参照先　<a href="https://orcid.org/0009-0008-0567-6778">ORCID</a></span>
+        <span lang="en">Source　<a href="https://orcid.org/0009-0008-0567-6778">ORCID</a></span>
+      </div>
+    </section>
+    <!-- 編集 3 ／ 学歴は milestone 単位で追加します．職歴はローカル編集画面から追加できます． -->
+    <section class="section" id="cv" aria-labelledby="cv-heading">
+      <div class="wrap">
+        <div class="heading">
+          <div class="section-title"><h2 id="cv-heading" lang="en">Education &amp; experience</h2><p class="section-subtitle" lang="ja">経歴</p></div>
+          <button type="button" id="print-cv" class="source js-only"><svg class="icon" aria-hidden="true"><use href="#print"/></svg><span lang="ja">CVを印刷・PDF保存</span><span lang="en">Print or save CV as PDF</span></button>
+        </div>
+        <div class="cv-grid">
+          <div class="cv-group">
+            <h3><span lang="ja">学歴</span><span lang="en">Education</span></h3>
+            <div class="milestone">
+              <span class="period">2025.04 – <span lang="ja">現在</span><span lang="en">Present</span></span>
+              <div><strong><span lang="ja">北陸先端科学技術大学院大学</span><span lang="en">Japan Advanced Institute of Science and Technology</span></strong>
+              <p><span lang="ja">博士後期課程</span><span lang="en">Doctoral program</span></p></div>
+            </div>
+            <div class="milestone">
+              <span class="period">2023.04 – 2025.03</span>
+              <div><strong><span lang="ja">北陸先端科学技術大学院大学</span><span lang="en">Japan Advanced Institute of Science and Technology</span></strong>
+              <p><span lang="ja">博士前期課程</span><span lang="en">Master’s program</span></p></div>
+            </div>
+            <div class="milestone">
+              <span class="period">2018.04 – 2023.03</span>
+              <div><strong><span lang="ja">同志社大学</span><span lang="en">Doshisha University</span></strong>
+              <p><span lang="ja">理工学部 化学システム創成工学科</span><span lang="en">Department of Chemical Engineering and Materials Science</span></p></div>
+            </div>
+          </div>
+          <div class="cv-group" id="jobs" hidden>
+            <h3><span lang="ja">職歴</span><span lang="en">Experience</span></h3>
+            <div id="job-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 編集 4 ／ 記事が1件以上になるとメニューとノート一覧が表示されます． -->
+    <section class="section" id="notes" hidden aria-labelledby="notes-heading">
+      <div class="wrap">
+        <div class="heading">
+          <div class="section-title"><h2 id="notes-heading" lang="en">Research notes</h2><p class="section-subtitle" lang="ja">研究ノート</p></div>
+        </div>
+        <div id="note-list"></div>
+      </div>
+    </section>
+
+    <!-- 編集 5 ／ ツールを追加するには article class="tool" を複製してください． -->
+    <section class="section wrap" id="tools" aria-labelledby="tools-heading">
+      <div class="heading">
+        <div class="section-title"><h2 id="tools-heading" lang="en">Research tools</h2><p class="section-subtitle" lang="ja">研究ツール</p></div>
+      </div>
+      <div class="tool-list">
+        <article class="tool">
+          <h3><a class="tool-name" href="https://github.com/takbiz-magn/Bloch-Gruneisen_plotter"><svg class="icon" aria-hidden="true"><use href="#plot"/></svg>BG–SDS Analyzer</a></h3>
+          <p lang="ja">磁性金属の電気抵抗率データに Bloch–Grüneisen モデルをフィットし，測定値と基準線の差を可視化する Python ツールです．GUI とコマンドラインに対応しています．</p>
+          <p lang="en">A Python tool for fitting a Bloch–Grüneisen baseline to resistivity data from magnetic metals and plotting the residual. Includes graphical and command-line interfaces.</p>
+          <a class="source" href="https://github.com/takbiz-magn/Bloch-Gruneisen_plotter"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span lang="ja">GitHub で見る</span><span lang="en">View on GitHub</span></a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="night">
+    <div class="wrap foot">
+      <span>© Takumi Bizen</span>
+      <button type="button" class="edit-page" id="edit-page" hidden>ノート・職歴を編集</button>
+      <a href="https://github.com/takbiz-magn">GitHub</a>
+      <a href="#top"><span lang="ja">ページ上部へ</span><span lang="en">Back to top</span></a>
+    </div>
+  </footer>
+
+  <!-- 編集データ．ローカルで開き，末尾の「ノート・職歴を編集」を使うとJSONの手入力は不要です． -->
+  <script id="page-data" type="application/json">
+{
+  "notes": [],
+  "jobs": [
+    {
+      "id": "job-arim",
+      "start": "2025-10",
+      "end": "2026-03",
+      "org": "北陸先端科学技術大学院大学（JAIST） · ARIM",
+      "role": "テクニカルアシスタント（SQUID磁化測定）",
+      "orgEn": "Japan Advanced Institute of Science and Technology · ARIM",
+      "roleEn": "Technical Assistant for SQUID Magnetometry"
+    }
+  ]
+}
+  </script>
+  <!-- 編集画面はPC内のファイルを直接開いたときだけ使えます．サーバーへの送信機能はありません． -->
+  <dialog id="editor" aria-labelledby="edit-title" lang="ja">
+    <form id="edit-form" autocomplete="off" method="dialog">
+      <div class="edit-head"><h2 id="edit-title">ノート・職歴を編集</h2><button class="dismiss" type="button" aria-label="閉じる">×</button></div>
+      <p class="edit-hint">保存すると，変更を反映したHTMLをダウンロードします．次回は最新版を開いてください．GitHubへの反映は手動です．</p>
+      <div class="pair">
+        <label>種別<select id="edit-kind"><option value="notes">研究ノート</option><option value="jobs">職歴</option></select></label>
+        <label>編集対象<select id="edit-item"></select></label>
+      </div>
+      <fieldset id="fields-notes" class="edit-fields">
+        <div class="pair">
+          <label>掲載日<input name="date" type="date" required></label>
+          <label>分類（任意）<input name="topic" maxlength="48" placeholder="例　Transport"></label>
+        </div>
+        <label>タイトル<input name="title" required maxlength="200"></label>
+        <label>本文<textarea name="body" required rows="5" placeholder="改行をそのまま表示します．HTMLタグやMarkdown記法は不要です．"></textarea></label>
+        <label>参考資料のURL（任意）<input name="url" type="url" placeholder="https://doi.org/…" pattern="https?://.+" title="https:// または http:// から始まるURLを入力してください．"></label>
+        <label>英語タイトル（任意）<input name="titleEn" maxlength="240"></label>
+        <label>英語本文（任意）<textarea name="bodyEn" rows="3"></textarea></label>
+      </fieldset>
+      <fieldset id="fields-jobs" class="edit-fields" disabled hidden>
+        <div class="pair">
+          <label>開始年月<input name="start" type="month" required pattern="[0-9]{4}-(0[1-9]|1[0-2])" placeholder="YYYY-MM"></label>
+          <label>終了年月（在職中は空欄）<input name="end" type="month" pattern="[0-9]{4}-(0[1-9]|1[0-2])" placeholder="YYYY-MM"></label>
+        </div>
+        <label>所属機関・部署<input name="org" required></label>
+        <label>職名・担当業務<input name="role" required></label>
+        <label>所属機関・部署の英語表記（任意）<input name="orgEn"></label>
+        <label>職名・担当業務の英語表記（任意）<input name="roleEn"></label>
+      </fieldset>
+      <p>英語欄が空の場合は英語表示でも元の文を使います．保存した内容はすべて公開対象です．</p>
+      <div class="edit-ops">
+        <button type="button" class="remove" hidden>この項目を削除</button>
+        <button type="submit" class="save">反映してHTMLを保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+  // 研究ノートと職歴．入力した文はHTMLとして実行せず，テキストとして表示します．
+  (() => {
+    const byId = id => document.getElementById(id);
+    const data = JSON.parse(byId('page-data').textContent);
+    const local = location.protocol === 'file:';
+    // 操作前の構造を保存し，出力時はJSONのみ更新します．
+    const source = local ? document.documentElement.cloneNode(true) : null;
+    const make = (name, cls, text) => {
+      const el = document.createElement(name);
+      if (cls) el.className=cls;
+      if (text !== undefined) el.textContent=text;
+      return el;
+    };
+    function bilingual(el,ja,en) {
+      if (!en || ja===en) {el.textContent=ja; return}
+      const j=make('span','',ja), e=make('span','',en);
+      j.lang='ja'; e.lang='en'; el.append(j,e);
+    }
+    const validURL = text => {
+      try {return ['https:','http:'].includes(new URL(text).protocol)}
+      catch {return false}
+    };
+    function showEntries() {
+      byId('jobs').hidden=!data.jobs.length;
+      byId('job-list').replaceChildren();
+      for (const j of [...data.jobs].sort((a,b)=>b.start.localeCompare(a.start))) {
+        const item=make('div','milestone'), when=make('span','period'), info=make('div');
+        item.id=j.id;
+        const prefix=j.start.replace('-','.')+' – ';
+        if(j.end) when.textContent=prefix+j.end.replace('-','.');
+        else bilingual(when,prefix+'現在',prefix+'Present');
+        const org=make('strong'), role=make('p');
+        bilingual(org,j.org,j.orgEn); bilingual(role,j.role,j.roleEn);
+        info.append(org,document.createTextNode(' '),role); item.append(when,info);
+        byId('job-list').append(item);
+      }
+      byId('notes').hidden=byId('nav-notes').hidden=!data.notes.length;
+      byId('note-list').replaceChildren();
+      for (const n of [...data.notes].sort((a,b)=>b.date.localeCompare(a.date))) {
+        const article=make('details'), head=make('summary'), tag=make('span','topic',n.topic||'Note');
+        article.id=n.id;
+        const date=make('time','',n.date.replaceAll('-','.'));
+        date.dateTime=n.date; tag.append(date);
+        const title=make('span'), plus=make('i','plus');
+        plus.setAttribute('aria-hidden','true');
+        bilingual(title,n.title,n.titleEn); head.append(tag,title,plus);
+        const note=make('div','note'), body=make('p');
+        bilingual(body,n.body,n.bodyEn); note.append(body);
+        if (n.url && validURL(n.url)) {
+          const ref=make('a','textlink'); ref.href=n.url;
+          bilingual(ref,'参考資料','Reference'); note.append(ref);
+        }
+        const permalink=make('a','textlink');
+        permalink.href='#'+n.id; bilingual(permalink,'記事へのリンク','Permalink');
+        note.append(permalink);
+        article.append(head,note); byId('note-list').append(article);
+      }
+    }
+    showEntries();
+    byId('print-cv').onclick=()=>window.print();
+    if (!local) return;
+    const editor=byId('editor'), form=byId('edit-form'), kind=byId('edit-kind'), choice=byId('edit-item');
+    const remove=form.querySelector('.remove'), opener=byId('edit-page');
+    opener.hidden=false;
+    const today=()=>{const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+    function loadEntry() {
+      const row=data[kind.value].find(entry=>entry.id===choice.value);
+      for (const name of ['notes','jobs']) {
+        const fields=byId('fields-'+name);
+        fields.disabled=fields.hidden=name!==kind.value;
+        for(const input of fields.elements) {
+          input.setCustomValidity('');
+          input.value=row?.[input.name] ?? (input.name==='date'?today():'');
+        }
+      }
+      remove.hidden=!row;
+    }
+    function refresh() {
+      choice.replaceChildren(new Option('新規追加',''));
+      for(const row of data[kind.value]) {
+        const text=kind.value==='notes'?row.date+' '+row.title:row.start+' '+row.org+' · '+row.role;
+        choice.append(new Option(text,row.id));
+      }
+      loadEntry();
+    }
+    kind.onchange=refresh; choice.onchange=loadEntry;
+    opener.onclick=()=>{refresh();editor.showModal();editor.scrollTop=0};
+    form.querySelector('.dismiss').onclick=()=>editor.close();
+    form.oninput=e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('');form.elements.end.setCustomValidity('')};
+    function savePage(target) {
+      // エスケープして，ソース中の閉じタグとの衝突を防ぎます．
+      const escaped=JSON.stringify(data,null,2).replace(/</g,'\\u003c');
+      source.querySelector('#page-data').textContent='\n'+escaped+'\n  ';
+      source.classList.remove('js');
+      const doc='<!DOCTYPE html>\n'+source.outerHTML;
+      const link=make('a');
+      const url=URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'}));
+      link.href=url; link.download='index.html'; document.body.append(link); link.click(); link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      showEntries(); editor.close();
+      const destination=byId(target);
+      if (destination?.tagName==='DETAILS') destination.open=true;
+      destination?.scrollIntoView({block:'center'});
+    }
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const values=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+      for (const [k,v] of Object.entries(values)) {
+        const field=form.elements.namedItem(k);
+        if (!v && field.required) {field.setCustomValidity('空白以外の文字を入力してください．');field.reportValidity();return}
+      }
+      if (values.end && values.end<values.start) {
+        form.elements.end.setCustomValidity('終了年月は開始年月以降にしてください．');
+        form.elements.end.reportValidity();return;
+      }
+      const list=data[kind.value], id=choice.value || (kind.value==='notes'?'note-':'job-')+Date.now().toString(36);
+      const idx=list.findIndex(row=>row.id===id);
+      if(idx<0) list.unshift({id,...values});
+      else list[idx]={id,...values};
+      savePage(id);
+    };
+    remove.onclick=()=>{
+      if(!choice.value || !confirm('選択した項目を除いたHTMLを保存しますか？'))return;
+      data[kind.value]=data[kind.value].filter(row=>row.id!==choice.value);
+      savePage(kind.value==='jobs'?'cv':data.notes.length?'notes':'tools');
+    };
+  })();
+
+  // 日本語と英語の切り替え．研究業績の絞り込み．
+  (() => {
+    const html = document.documentElement;
+    const select = q => [...document.querySelectorAll(q)];
+    function selectOne(group, active) {
+      select(group).forEach(b => b.setAttribute('aria-pressed', String(b === active)));
+    }
+    select('[data-en-label]').forEach(el => el.dataset.jaLabel = el.getAttribute('aria-label'));
+    select('[data-lang]').forEach(button => {
+      button.onclick = () => {
+        const lang = button.dataset.lang;
+        html.lang = lang;
+        selectOne('[data-lang]', button);
+        select('[data-en-label]').forEach(el => {
+          const label = el.dataset[lang + 'Label'];
+          el.setAttribute('aria-label', label);
+          if (el.title) el.title = label;
+        });
+        document.title = lang === 'ja' ? '備前 匠光 | Takumi Bizen — JAIST' : 'Takumi Bizen | JAIST';
+      };
+    });
+    select('[data-filter]').forEach(button => {
+      button.onclick = () => {
+        selectOne('[data-filter]', button);
+        const type = button.dataset.filter;
+        select('.work').forEach(item => item.hidden = type !== 'all' && item.dataset.type !== type);
+      };
+    });
+    function openNote() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && target.tagName === 'DETAILS') target.open = true;
+    }
+    window.addEventListener('hashchange', openNote);
+    openNote();
+  })();
+
+  </script>
+</body>
+</html>
